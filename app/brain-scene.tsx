@@ -27,7 +27,7 @@ export default function BrainScene({ background = false }: { background?: boolea
       // a visitor meets, so the cost lands before anything has earned it. A 3x phone
       // ships ~2.3x the fragments of a 2x laptop for a brain drawn a third the size:
       // capping the ratio is invisible against the glow and buys back the frame budget.
-      // Antialiasing goes with it — the mask already feathers every edge that shows.
+      // Antialiasing goes with it, since the mask already feathers every edge that shows.
       const phone = innerWidth < 760;
       const ratio = Math.min(devicePixelRatio, phone ? 1.25 : 1.75);
       const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: !phone, powerPreference: "high-performance" });
