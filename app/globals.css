@@ -1102,3 +1102,80 @@ footer .brand span{transition:color .4s ease}
    and its chips read as one system rather than a soft card holding soft pills. */
 .lk-stage{border-radius:5px}
 .lk-answer,.lk-box{border-radius:4px}
+
+/* ---------------------------------------------------------------------------
+   Radix controls, styled explicitly.
+
+   The shadcn components carry Tailwind utility classes that this build has never
+   compiled: `rounded-md`, `bg-muted` and `data-[state=active]` appear zero times
+   in the output CSS. Every one of those buttons has therefore been falling back
+   to User-Agent styling, which is why the inactive tabs rendered on #efefef with
+   a 2px outset border. Chrome draws that square and grey; iOS Safari draws it as
+   a rounded stadium, which is what a phone was showing.
+
+   The site has always styled these through its own rules, so the fix belongs
+   here rather than in the Tailwind config: switching the utility layer on now
+   would restyle every Radix component at once, none of it reviewed.
+
+   appearance:none is the load-bearing line. Without it iOS reapplies its own
+   button chrome on top of whatever background is set.
+   --------------------------------------------------------------------------- */
+.demo-tabs button,.industry-tabs [role=tab],.consent button{
+  appearance:none;-webkit-appearance:none;
+  background-color:transparent;
+  border-style:solid;
+  font-family:inherit;
+}
+
+/* The firm switcher reads as one segmented control: a single track, three equal
+   segments. Equal widths are what make it look set rather than assembled. */
+.demo .demo-tabs{
+  display:flex;gap:4px;
+  background:#16171f;border:1px solid #2a2c3a;border-radius:5px;padding:4px;
+}
+.demo .demo-tabs button{
+  flex:1 1 0;min-width:0;justify-content:center;
+  border:1px solid transparent;border-radius:3px;
+  color:#9ba0b2;font-weight:500;
+  transition:background-color .18s ease,color .18s ease,border-color .18s ease;
+}
+.demo .demo-tabs button:hover:not([data-state=active]){background-color:#1e2029;color:#d6d9e3}
+.demo .demo-tabs button[data-state=active]{
+  background-color:#2b2739;border-color:#413a53;color:#fff;
+}
+.demo .demo-tabs button svg{color:#ff8d77;width:15px;height:15px;flex-shrink:0}
+.demo .demo-tabs button[data-state=active] svg{color:#ff6a4d}
+
+/* The sector tabs are an underlined row, so they carry no fill at all. The
+   active rule is the only mark, and it has to sit on the list's own hairline. */
+.industry-tabs [role=tab]{
+  border-width:0 0 2px;border-color:transparent;background-color:transparent;
+  transition:color .18s ease,border-color .18s ease;
+}
+.industry-tabs [role=tab]:hover:not([data-state=active]){color:#d6d9e3}
+.industry-tabs [role=tab][data-state=active]{border-bottom-color:#ff6a4d;background-color:transparent}
+
+/* The consent box is a Radix checkbox rendering as a bare button: without this
+   it is a grey UA rectangle sitting in the one form on the site that converts. */
+.consent button{
+  width:20px;height:20px;flex-shrink:0;
+  border:1px solid #574d66;border-radius:3px;background-color:#171520;
+  display:grid;place-items:center;
+  transition:background-color .15s ease,border-color .15s ease;
+}
+.consent button:hover{border-color:#7d6f92}
+.consent button[data-state=checked]{background-color:#ff6a4d;border-color:#ff6a4d;color:#14121a}
+.consent button svg{width:13px;height:13px;stroke-width:3}
+.consent button:focus-visible{outline:2px solid #ff6a4d;outline-offset:2px}
+
+@media(max-width:760px){
+  /* Three segments across 375px leaves about 92px each. "Wealth advisory" and its
+     icon do not fit that on one line, and the wrap made the active segment taller
+     than its neighbours, which is the asymmetry you see before you read a word.
+     The icons go: they are decoration here, and the label is the thing being
+     chosen. Without them every segment is one line and the row is level. */
+  .demo .demo-tabs button svg{display:none}
+  .demo .demo-tabs button{
+    white-space:nowrap;font-size:12px;padding:9px 6px;gap:0;letter-spacing:0;
+  }
+}
