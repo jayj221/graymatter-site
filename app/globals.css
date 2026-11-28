@@ -1080,3 +1080,25 @@ footer .brand span{transition:color .4s ease}
   letter-spacing:.02em;
   font-feature-settings:"tnum" 1;
 }
+
+/* ---------------------------------------------------------------------------
+   Shape language. Nearly every label on the page sat in a stadium: 20-30px of
+   radius on a 24px-tall chip, which is a full semicircle at each end. That is
+   the default shape of a generated component, and repeated twenty times it is
+   as strong a tell as the monospace was. A label that belongs to a firm reads
+   like something stamped or printed: a small, deliberate radius, square enough
+   to have a corner.
+
+   Three shapes are deliberately left alone below. Circles stay circles, because
+   a round button is round for a reason. And the pills inside the Gmail, Calendar
+   and macOS dock mockups stay stadium-shaped, because those are reproductions of
+   somebody else's interface and squaring them makes the mockup less true, not
+   more designed.
+   --------------------------------------------------------------------------- */
+.demo-badge,.does li,.ask-chips span,.sa-badge,.ag-chip,.arch-note,.lk-pill,
+.gm-q>span,.gray-chip,.ag-live,.brain-explore{border-radius:3px}
+
+/* The containers those labels sit in come in a step tighter too, so the panel
+   and its chips read as one system rather than a soft card holding soft pills. */
+.lk-stage{border-radius:5px}
+.lk-answer,.lk-box{border-radius:4px}
